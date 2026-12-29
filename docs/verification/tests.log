@@ -1,0 +1,142 @@
+No files changed, compilation skipped
+
+Ran 10 tests for test/unit/Paper.t.sol:PaperTest
+[PASS] test_cancelPendingOwnershipAndDisallowRenunciation() (gas: 126159)
+[PASS] test_correctionsOnlyOwnerEmitsMetadataUpdateWithoutChangingProof() (gas: 666647)
+[PASS] test_duplicateRootCannotBeReissuedWithDifferentProofOrRecipient() (gas: 411698)
+[PASS] test_initialStateAndInterfaceMint() (gas: 473397)
+[PASS] test_nonexistentProofAndMetadataRevert() (gas: 87720)
+[PASS] test_rejectedNFTCallbackRollsBackProofAndPayment() (gas: 455225)
+[PASS] test_twoStepOwnershipMovesCorrectionsAuthorityButNotTreasury() (gas: 833092)
+[PASS] test_wrongIdFailsBeforeAnyStateOrPaymentChanges() (gas: 68748)
+[PASS] test_zeroPriceAndOpaquePayloadAreSupported() (gas: 2097763)
+[PASS] test_zeroRecipientRollsBackAllState() (gas: 254444)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 1.50ms (887.16µs CPU time)
+
+Ran 8 tests for test/unit/Common.t.sol:CommonTest
+[PASS] test_constructorRejectsZeroOwnerOrTreasury() (gas: 276872)
+[PASS] test_failedTransferDoesNotClearFlags() (gas: 303163)
+[PASS] test_flagsRequireExistingTokens() (gas: 81028)
+[PASS] test_holderFlagsDefaultFalseAndClearOnTransfersIncludingSelfTransfer() (gas: 1760465)
+[PASS] test_receiveAndFallbackAlwaysRevertIncludingZeroValue() (gas: 224295)
+[PASS] test_royaltyExtremeValuesAndRounding() (gas: 130870)
+[PASS] test_supportedInterfacesAndExactLicence() (gas: 116517)
+[PASS] test_unauthorizedTransferOwnershipAndAccept() (gas: 68554)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 1.80ms (1.11ms CPU time)
+
+Ran 7 tests for test/unit/Configuration.t.sol:ConfigurationTest
+[PASS] test_accountPredictionRequiresImplementationAndRegistry() (gas: 427695)
+[PASS] test_changedOrRemovedImplementationCodeFailsClosed() (gas: 387206)
+[PASS] test_changedOrRemovedResolverCodeFailsClosed() (gas: 601910)
+[PASS] test_dependencyWithWrongInterfaceFailsClosed() (gas: 403801)
+[PASS] test_onlySafeMayConfigureDependenciesAndOnlyOnce() (gas: 846968)
+[PASS] test_predictionMatchesCanonicalRegistryAndActualCreate2Deployment() (gas: 765780)
+[PASS] test_zeroAndNoCodeConfigurationRejectedWithoutConsumingSlot() (gas: 590176)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 1.08ms (594.42µs CPU time)
+
+Ran 10 tests for test/unit/Payments.t.sol:PaymentsTest
+[PASS] test_exactPaymentRequiredForPaperRootTileAndExpansion() (gas: 1307054)
+[PASS] test_forcedETHIsForwardedAtNextMintOrExpansionWithoutAdminSweep() (gas: 984913)
+[PASS] test_receiverCannotReenterPaperMint() (gas: 1155312)
+[PASS] test_receiverCannotReenterTileMintOrExpansion() (gas: 1508503)
+[PASS] test_rejectingTreasuryRollsBackExpansionIncludingMaskAndChild() (gas: 3821011)
+[PASS] test_rejectingTreasuryRollsBackPaperAndTileMints() (gas: 4832855)
+[PASS] test_treasuryCannotReenterPaperMint() (gas: 3101877)
+[PASS] test_treasuryCannotReenterTileMintOrExpansion() (gas: 3876329)
+[PASS] test_treasuryReinjectingETHMakesEntireMintRevert() (gas: 4938968)
+[PASS] test_zeroPriceTileMintAndExpansionHoldNoETH() (gas: 2974326)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 7.35ms (6.83ms CPU time)
+
+Ran 3 tests for test/unit/Deployment.t.sol:DeploymentTest
+[PASS] test_applicationRuntimeFitsAndContainsNoReachableEscapeOpcodes() (gas: 16690016)
+[PASS] test_factoryDeploysBothOnEmptySepoliaWithExplicitSafeOwner() (gas: 4508780)
+[PASS] test_nonpayableConstructorsRejectDeploymentValue() (gas: 682261)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 22.06ms (21.92ms CPU time)
+
+Ran 14 tests for test/fuzz/Properties.t.sol:PropertiesTest
+[PASS] testFuzz_allExpansionOrdersStayWithinSixBits(uint256) (runs: 1024, μ: 1977696, ~: 1977696)
+[PASS] testFuzz_canonicalAccountPrediction(uint64,uint64) (runs: 1024, μ: 385675, ~: 385547)
+Logs:
+  Bound result 2158778573
+
+[PASS] testFuzz_duplicateMerkleAlwaysReverts(bytes32,bytes32) (runs: 1024, μ: 443942, ~: 444250)
+[PASS] testFuzz_expansionFullUint64Range(uint64) (runs: 1024, μ: 710521, ~: 736068)
+[PASS] testFuzz_forcedBalanceDoesNotLeaveDustAfterSuccess(uint128) (runs: 1024, μ: 477415, ~: 477415)
+[PASS] testFuzz_fullUint64TileRange(uint64) (runs: 1024, μ: 245261, ~: 279813)
+[PASS] testFuzz_initialMaskCannotPreclaimExpansionSlots(uint8) (runs: 1024, μ: 61336, ~: 51525)
+[PASS] testFuzz_nonNeighbourCannotConsumeSlot(uint64,uint64,uint8) (runs: 1024, μ: 789765, ~: 789696)
+Logs:
+  Bound result 393900955450857
+  Bound result 48280887943337
+  Bound result 1
+
+[PASS] testFuzz_paperPayloadAndURIsAreImmutable(bytes32,bytes32,bytes32,uint32,uint8,string,string) (runs: 1024, μ: 587484, ~: 589730)
+[PASS] testFuzz_royaltiesAcrossFullUint256Range(uint256,uint256) (runs: 1024, μ: 17230, ~: 17195)
+[PASS] testFuzz_slotRange(uint8) (runs: 1024, μ: 588241, ~: 554619)
+[PASS] testFuzz_unknownSelectorsNeverReceiveFunds(bytes,uint128) (runs: 1024, μ: 75216, ~: 74794)
+[PASS] testFuzz_wrongPaperIdAlwaysReverts(bytes32,uint256) (runs: 1024, μ: 65498, ~: 65527)
+[PASS] testFuzz_wrongPriceIsAtomic(uint128) (runs: 1024, μ: 349216, ~: 349570)
+Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 1.15s (1.15s CPU time)
+
+Ran 16 tests for test/unit/Tiles.t.sol:TilesTest
+[PASS] test_allInvalidInitialMasksRevert() (gas: 9309797)
+[PASS] test_childSafeMintFailureRollsBackParentMaskAndFees() (gas: 927913)
+[PASS] test_differentParentCannotOccupySameChild() (gas: 937827)
+[PASS] test_expansionWaitsForConfiguredGeography() (gas: 791175)
+[PASS] test_fiveExpansionsSetExactlySixBitsAndPreserveParentLinks() (gas: 2254354)
+[PASS] test_initialStateAndEndpoints() (gas: 524755)
+[PASS] test_mintToZeroOrRejectingReceiverRollsBackOccupancy() (gas: 458007)
+[PASS] test_nonNeighbourWrongSlotAndMissingBoundaryEdgeRevert() (gas: 721792)
+[PASS] test_nonexistentTileAndExpansionRevert() (gas: 83771)
+[PASS] test_occupancySurvivesTransferAndCannotBeBypassedWithNewParent() (gas: 351703)
+[PASS] test_occupiedOrOutOfRangeChildCannotExpandEvenIfResolverSaysYes() (gas: 823731)
+[PASS] test_onlyCurrentHolderCanExpandNotOwnerNorApprovedOperator() (gas: 997874)
+[PASS] test_resolverFailureIsAtomic() (gas: 454742)
+[PASS] test_slotZeroAndEverySlotAboveFiveRevert() (gas: 9786041)
+[PASS] test_supplyCounterBoundaryRejectsMintAndRollsBackExpansion() (gas: 865110)
+[PASS] test_upperBoundAndUint64MaxRevert() (gas: 114653)
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 6.68ms (6.06ms CPU time)
+
+Ran 1 test for test/invariant/EinInvariants.t.sol:EinInvariantsTest
+[PASS]
+EinInvariantsTest invariants:
+[PASS] invariant_accountsRemainBoundThroughTransfers
+[PASS] invariant_economicsConfigurationAndRoyaltiesRemainFixed
+[PASS] invariant_noCustodyAndExactFeeConservation
+[PASS] invariant_paperIdentityProofAndPackNeverChange
+[PASS] invariant_tilesRemainUniqueBoundedAndSixSlotted
+ EinInvariantsTest invariants (runs: 256, calls: 32768, reverts: 0)
+
+╭------------+-----------------------+-------+---------+----------╮
+| Contract   | Selector              | Calls | Reverts | Discards |
++=================================================================+
+| EinHandler | corrections           | 2537  | 0       | 0        |
+|------------+-----------------------+-------+---------+----------|
+| EinHandler | expand                | 2532  | 0       | 0        |
+|------------+-----------------------+-------+---------+----------|
+| EinHandler | flags                 | 2555  | 0       | 0        |
+|------------+-----------------------+-------+---------+----------|
+| EinHandler | forceThenMint         | 2493  | 0       | 0        |
+|------------+-----------------------+-------+---------+----------|
+| EinHandler | mintPaper             | 2540  | 0       | 0        |
+|------------+-----------------------+-------+---------+----------|
+| EinHandler | mintTile              | 2499  | 0       | 0        |
+|------------+-----------------------+-------+---------+----------|
+| EinHandler | probeRoyalty          | 2504  | 0       | 0        |
+|------------+-----------------------+-------+---------+----------|
+| EinHandler | rejectETH             | 2521  | 0       | 0        |
+|------------+-----------------------+-------+---------+----------|
+| EinHandler | rejectInvalidMutation | 2457  | 0       | 0        |
+|------------+-----------------------+-------+---------+----------|
+| EinHandler | rejectNonNeighbour    | 2580  | 0       | 0        |
+|------------+-----------------------+-------+---------+----------|
+| EinHandler | rejectTakenSlot       | 2548  | 0       | 0        |
+|------------+-----------------------+-------+---------+----------|
+| EinHandler | transferPaper         | 2552  | 0       | 0        |
+|------------+-----------------------+-------+---------+----------|
+| EinHandler | transferTile          | 2450  | 0       | 0        |
+╰------------+-----------------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 92.89s (92.89s CPU time)
+
+Ran 8 test suites in 92.92s (94.08s CPU time): 69 tests passed, 0 failed, 0 skipped (69 total tests)
