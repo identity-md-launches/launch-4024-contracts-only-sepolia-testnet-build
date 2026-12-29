@@ -26,8 +26,10 @@ interfaces, helper factories, or an ERC-20 token.
 The service should check code and Safe control on the actual Sepolia network, deploy with zero ETH,
 and confirm `owner`, `treasury`, `mintPrice`, names/symbols, zero supply, the exact licence and
 royaltyInfo at 0 and uint256 max. Runtime bytes must match the build after immutable substitution.
-Both account implementation and neighbour resolver should initially be unconfigured; owner calls
-install them later as described under **After launch** in the main README.
+Both account implementation and neighbour resolver should initially be unconfigured, and no paper
+root is registered; the owner registers papers and installs the two settings later as described
+under **After launch** in the main README. The owner/treasury address had no contract code on
+Sepolia when read on 2026-12-29 (an EOA, not a Safe contract); see "Owner and treasury account" there.
 
 For each deployed contract, the network handoff must retain the actual chain ID, contract address,
 deployment transaction hash, successful receipt/block hash, constructor arguments, compiled source

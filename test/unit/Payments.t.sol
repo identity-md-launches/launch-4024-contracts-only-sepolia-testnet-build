@@ -50,6 +50,7 @@ contract PaymentsTest is EinTest {
         RejectEther reject = new RejectEther();
         paper = new EinPaperProofNFT(SAFE, address(reject), PRICE);
         tiles = new EinTileBaseV2(SAFE, address(reject), PRICE);
+        registerPaper(alice, proof(ROOT), "pack", "");
         vm.expectRevert(EinNonCustodial721.TreasuryPaymentFailed.selector);
         vm.prank(alice);
         paper.mint{ value: PRICE }(alice, paperId(ROOT), proof(ROOT), "pack", "");
@@ -111,6 +112,7 @@ contract PaymentsTest is EinTest {
     function test_treasuryReinjectingETHMakesEntireMintRevert() public {
         InjectingTreasury treasury = new InjectingTreasury();
         paper = new EinPaperProofNFT(SAFE, address(treasury), PRICE);
+        registerPaper(alice, proof(ROOT), "pack", "");
         tiles = new EinTileBaseV2(SAFE, address(treasury), PRICE);
         address sender = makeAddr("test-only forced ETH sender");
         treasury.configure(sender);
@@ -167,10 +169,9 @@ contract PaymentsTest is EinTest {
         receiver.configure(address(tiles), abi.encodeCall(tiles.mint, (alice, 300, 0, 1)), PRICE);
         vm.prank(address(receiver));
         tiles.expand{ value: PRICE }(101, 1, 201);
-        assertFalse(receiver.success());
-        assertEq(
-            receiver.result(), abi.encodeWithSelector(ReentrancyGuard.ReentrancyGuardReentrantCall.selector)
-        );
+        // Expansion delivers the child to the caller without a receiver callback: nothing to re-enter.
+        assertEq(receiver.calls(), 1);
+        assertEq(tiles.ownerOf(202), address(receiver));
         assertFalse(tiles.occupied(300));
         assertEq(tiles.totalSupply(), 2);
         assertEq(address(tiles).balance, 0);

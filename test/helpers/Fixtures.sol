@@ -42,8 +42,30 @@ abstract contract EinTest is Test {
         return uint256(keccak256(abi.encodePacked(merkle)));
     }
 
+    /// @dev The collection owner (House Safe) verifies a paper by registering its exact mint payload.
+    function registerPaper(
+        address to,
+        IEinPaperProofNFT.Proof memory p,
+        string memory pack,
+        string memory errata
+    ) internal {
+        address house = paper.owner();
+        vm.prank(house);
+        paper.registerPaper(to, p, pack, errata);
+    }
+
+    function commitment(
+        address to,
+        IEinPaperProofNFT.Proof memory p,
+        string memory pack,
+        string memory errata
+    ) internal pure returns (bytes32) {
+        return keccak256(abi.encode(to, p, keccak256(bytes(pack)), keccak256(bytes(errata))));
+    }
+
     function mintPaper(address to, bytes32 merkle) internal returns (uint256 id) {
         id = paperId(merkle);
+        registerPaper(to, proof(merkle), "ipfs://pack-fixture", "ipfs://errata-fixture");
         vm.prank(alice);
         paper.mint{ value: PRICE }(to, id, proof(merkle), "ipfs://pack-fixture", "ipfs://errata-fixture");
     }
@@ -131,6 +153,7 @@ contract HookReceiver is IERC721Receiver {
     uint256 public callValue;
     bool public success;
     bytes public result;
+    uint256 public calls;
 
     function configure(address target_, bytes memory payload_, uint256 value_) external {
         target = target_;
@@ -139,6 +162,7 @@ contract HookReceiver is IERC721Receiver {
     }
 
     function onERC721Received(address, address, uint256, bytes calldata) external returns (bytes4) {
+        ++calls;
         (success, result) = target.call{ value: callValue }(payload);
         return IERC721Receiver.onERC721Received.selector;
     }

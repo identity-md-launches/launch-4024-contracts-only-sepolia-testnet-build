@@ -5,27 +5,88 @@
     "source": "https://codeload.github.com/OpenZeppelin/openzeppelin-contracts/tar.gz/refs/tags/v5.0.2",
     "archive_sha256": "18c7b7e949b9a82dcd8cd394426c9c2636dfc263aa2317d4749dbfa0c7b3925a",
     "files": {
-      "LICENSE": "0e05b4f45c8769ece14ba2d202bf6f5ed7132600b642c981266f7255e0187ea3",
-      "contracts/access/Ownable.sol": "38578bd71c0a909840e67202db527cc6b4e6b437e0f39f0c909da32c1e30cb81",
-      "contracts/access/Ownable2Step.sol": "90f1f1cdd07ce4b90e987065e82899fdaa6ef967d1996915143c6e39818e160c",
-      "contracts/interfaces/IERC165.sol": "49abfb8fa26e3f1715fe05948a96e3762b805bd4a77d103eb40ba96b1acfa144",
-      "contracts/interfaces/IERC2981.sol": "5bbbb6dfc9b0d248cc19f10e7a14fc7706138fbf3b63cea6655fd7968e1666e0",
-      "contracts/interfaces/IERC4906.sol": "0d997da24e513496c7f59de45c12fa0aa53ecfa65d3ae0d98cb9e2dcf45d9317",
-      "contracts/interfaces/IERC721.sol": "f33ff9bb851371eab816597d29e77dea7947c392de6bce6bea29df3439546b16",
-      "contracts/interfaces/draft-IERC6093.sol": "4aea87243e6de38804bf8737bf86f750443d3b5e63dd0fd0b7ad92f77cdbd3e3",
-      "contracts/token/ERC721/ERC721.sol": "94f07f843e2f541a5a000a6375a41345412c6d6da9316c547f39e0fe1f2447f7",
-      "contracts/token/ERC721/IERC721.sol": "8239cba58986af2deb65af8092d5abcd4ffe60a38dee00cb2e8c6465f945c2d0",
-      "contracts/token/ERC721/IERC721Receiver.sol": "ad84633afd30a71a888403875e2ca7db9e97499d258ccdd98f48dd7cea8229f5",
-      "contracts/token/ERC721/extensions/IERC721Metadata.sol": "63d104c065c281e8d8e1fabe0eda19ff83d4660ce1378f9dad2471226d2bf34f",
-      "contracts/token/common/ERC2981.sol": "ec48a7d7d4b73599e3c010357ff350b95689629a8aca5190f8ffc0dd5152b11f",
-      "contracts/utils/Context.sol": "847fda5460fee70f56f4200f59b82ae622bb03c79c77e67af010e31b7e2cc5b6",
-      "contracts/utils/ReentrancyGuard.sol": "8d0bac508a25133c9ff80206f65164cef959ec084645d1e7b06050c2971ae0fc",
-      "contracts/utils/Strings.sol": "0519199dbc635f98ce2e4537986604ee618bca665c65e9a1738702dfacf72010",
-      "contracts/utils/introspection/ERC165.sol": "99348354365cbdeb90157e2903334b861a00d69faab7720ae542d911d5c70d87",
-      "contracts/utils/introspection/IERC165.sol": "07ae1ac964ab74dedada999e2dfc642031a6495469cffc0bf715daa4f1e4f904",
-      "contracts/utils/math/Math.sol": "a6ee779fc42e6bf01b5e6a963065706e882b016affbedfd8be19a71ea48e6e15",
-      "contracts/utils/math/SignedMath.sol": "768c28e3a33c3312e57ae8a1caaec2893bc89ac6e386621de018f85e9a2d6e99"
-    }
+      "LICENSE": {
+        "upstream": "0e05b4f45c8769ece14ba2d202bf6f5ed7132600b642c981266f7255e0187ea3",
+        "content": "25f84ae4866ebb67133ae4f5001214c27d6ef96a08751b1a417364795e3cbef9"
+      },
+      "contracts/access/Ownable.sol": {
+        "upstream": "38578bd71c0a909840e67202db527cc6b4e6b437e0f39f0c909da32c1e30cb81",
+        "content": "e89c8d5f385665ca88d4e957988f003bd2567b58d8953aee1650197bf29ea94a"
+      },
+      "contracts/access/Ownable2Step.sol": {
+        "upstream": "90f1f1cdd07ce4b90e987065e82899fdaa6ef967d1996915143c6e39818e160c",
+        "content": "edb8d7d800a79bc371968618832c49d1c94fdfc34574bf5ac5ed524f3c9a045d"
+      },
+      "contracts/interfaces/IERC165.sol": {
+        "upstream": "49abfb8fa26e3f1715fe05948a96e3762b805bd4a77d103eb40ba96b1acfa144",
+        "content": "52dabd08ee6886e2299bfb715b0ea5115f4446c8a82c93ae762ad9edeebede86"
+      },
+      "contracts/interfaces/IERC2981.sol": {
+        "upstream": "5bbbb6dfc9b0d248cc19f10e7a14fc7706138fbf3b63cea6655fd7968e1666e0",
+        "content": "da221470c9692976f7f35a75c9142d97efe5a94e7ccc302d48eb418b8c3e91bf"
+      },
+      "contracts/interfaces/IERC4906.sol": {
+        "upstream": "0d997da24e513496c7f59de45c12fa0aa53ecfa65d3ae0d98cb9e2dcf45d9317",
+        "content": "797d60fc9820427e50025d87142c47c85a094d0ef792a2fe188a1b573c670916"
+      },
+      "contracts/interfaces/IERC721.sol": {
+        "upstream": "f33ff9bb851371eab816597d29e77dea7947c392de6bce6bea29df3439546b16",
+        "content": "07e9297ad605c610c88d3d11577fed97e165fde2b092bdea11f7baa7d6dd9dda"
+      },
+      "contracts/interfaces/draft-IERC6093.sol": {
+        "upstream": "4aea87243e6de38804bf8737bf86f750443d3b5e63dd0fd0b7ad92f77cdbd3e3",
+        "content": "d2642f384f43ae2e805912ae9366d7cb00fdded9df0e37bfd795e27f50d1594f"
+      },
+      "contracts/token/ERC721/ERC721.sol": {
+        "upstream": "94f07f843e2f541a5a000a6375a41345412c6d6da9316c547f39e0fe1f2447f7",
+        "content": "a358a9cfc8b9474da1b57d4246df048630c156ce9f2ed8cbd69af7f62ffc1118"
+      },
+      "contracts/token/ERC721/IERC721.sol": {
+        "upstream": "8239cba58986af2deb65af8092d5abcd4ffe60a38dee00cb2e8c6465f945c2d0",
+        "content": "cf3c86286b2e80f4ecf1eb9b65d13ad2461fd92125b2233468bec4e623f3ab42"
+      },
+      "contracts/token/ERC721/IERC721Receiver.sol": {
+        "upstream": "ad84633afd30a71a888403875e2ca7db9e97499d258ccdd98f48dd7cea8229f5",
+        "content": "ffc1b89f7d7d0486da3adc2a208c160a409163f2f39b9ed1ded80175d76d6903"
+      },
+      "contracts/token/ERC721/extensions/IERC721Metadata.sol": {
+        "upstream": "63d104c065c281e8d8e1fabe0eda19ff83d4660ce1378f9dad2471226d2bf34f",
+        "content": "f80ed82ca0487645f9ce9955f065ab3ade08e31cb5575a053f3250211cbfa5d6"
+      },
+      "contracts/token/common/ERC2981.sol": {
+        "upstream": "ec48a7d7d4b73599e3c010357ff350b95689629a8aca5190f8ffc0dd5152b11f",
+        "content": "a6a7f4c41538d78fb09ec2998bbad80666e951e53487b2d3006261b23363745b"
+      },
+      "contracts/utils/Context.sol": {
+        "upstream": "847fda5460fee70f56f4200f59b82ae622bb03c79c77e67af010e31b7e2cc5b6",
+        "content": "091a9ddea34c336a90f0a107fe4c33f0841ad4631c195a8758c653e5bccc5f30"
+      },
+      "contracts/utils/ReentrancyGuard.sol": {
+        "upstream": "8d0bac508a25133c9ff80206f65164cef959ec084645d1e7b06050c2971ae0fc",
+        "content": "777f952c4f10b96473dc87b0fad9006d09105fd0f2e3b4fc44969a75924db1ce"
+      },
+      "contracts/utils/Strings.sol": {
+        "upstream": "0519199dbc635f98ce2e4537986604ee618bca665c65e9a1738702dfacf72010",
+        "content": "0570a3b6525f43891c8fc7f8367356819e95eddf02ffafef059076153c9e6044"
+      },
+      "contracts/utils/introspection/ERC165.sol": {
+        "upstream": "99348354365cbdeb90157e2903334b861a00d69faab7720ae542d911d5c70d87",
+        "content": "53a85d7619ecdb711f0476347ad52c3e6049dbfbbb8d14075d193984cccb267a"
+      },
+      "contracts/utils/introspection/IERC165.sol": {
+        "upstream": "07ae1ac964ab74dedada999e2dfc642031a6495469cffc0bf715daa4f1e4f904",
+        "content": "2501e438ff92a4b86a1ae8e42b6a2a70b390dc4ac027cd495e5b2a95f48e31e4"
+      },
+      "contracts/utils/math/Math.sol": {
+        "upstream": "a6ee779fc42e6bf01b5e6a963065706e882b016affbedfd8be19a71ea48e6e15",
+        "content": "9054f9021922278a555cf54b7ee1062c469a7c82fa0981a97cfcdba1ec64405f"
+      },
+      "contracts/utils/math/SignedMath.sol": {
+        "upstream": "768c28e3a33c3312e57ae8a1caaec2893bc89ac6e386621de018f85e9a2d6e99",
+        "content": "d07a944f0f1eb68c84d7866c8bda8494c8411bf48bcc2e4489be7a4172a47cf8"
+      }
+    },
+    "files_note": "upstream = SHA-256 of the file's bytes at the tag; content = SHA-256 of those bytes with ASCII whitespace removed, which is what script/check_sources.py compares the committed (forge fmt layout) file against"
   },
   {
     "name": "forge-std",
@@ -33,36 +94,127 @@
     "source": "https://codeload.github.com/foundry-rs/forge-std/tar.gz/refs/tags/v1.9.7",
     "archive_sha256": "45157353ab49eab01d294565866731e599b32401757229689ee459aa26b7ee94",
     "files": {
-      "LICENSE-APACHE": "50b6bf8bdb63265ce14953b480b7aaa0271e78f56843b99c184abd3ae5048cd7",
-      "LICENSE-MIT": "6d185dfe089d4de346d391fc5997fbd4739bad1d6556010413c10f420d704ecc",
-      "src/Base.sol": "29297a56d2b1692d4439545b93ed62890da7e9e1060c03005b43151af7984bf0",
-      "src/Script.sol": "69481d9a1b816761680fe82700233d0ecbb85f81f4e2826841664779cbb6f535",
-      "src/StdAssertions.sol": "d4c89eec70d267dec6188461fbc74d3dc8c47e518d176a23417533a232ed9780",
-      "src/StdChains.sol": "09a88ace5bc037f4a805c7ae071abf675ce802c8b36810287cd327b7d035fb81",
-      "src/StdCheats.sol": "29af42f9d670fd22e9fc3ebe3c2da194471e93e210361c41d3d26ef04e9dca28",
-      "src/StdConstants.sol": "6c785abd2fb9d42560f867d8e43e729c55f5bda2c06e5ddae27b17e301de4f04",
-      "src/StdError.sol": "82ca17e33a03775e95b4612bd604a8732c73b2982a0278d214e06c68a886dc11",
-      "src/StdInvariant.sol": "f572e991cfe874844b3b75a540e38e2161c29b5d9ab1635a3c4f1a16c548f987",
-      "src/StdJson.sol": "0211b47e93dbeb6a7de6112470a77137038ed73b79b015847f013e49fcd7511f",
-      "src/StdMath.sol": "f04fc0616741563eb32d66c11af7fdca55a7202221e14282268c7be851fc63ab",
-      "src/StdStorage.sol": "c6dbb05b29be5bcbfabf06ea46b64fe9fbdb7542681795614ca3dee248214215",
-      "src/StdStyle.sol": "324c2b0e100e88edbdb75f60f8a4c42f056f8d618ae5f56b1c404df64e8280a7",
-      "src/StdToml.sol": "de3fb35af79a1fd2a2de9bc4ca7866e4102f9d3fbf11f66f3fe82696412d47e2",
-      "src/StdUtils.sol": "c64a4d5023e6d46884734b8cb1b0f424bab26f0ccc920779b58d2f841c4506ae",
-      "src/Test.sol": "b1b48a4dfbd65fed186163326dc8870316679f64a195aa18050f83657d2df39c",
-      "src/Vm.sol": "9068805b59ac1d0ea03a8fa1f15ae49c094e0c6c852a2500e0dd112f264b2cb1",
-      "src/console.sol": "896c5a5a5c235cb11a39876d430e1fc2c621e7950c4637ca58251b84b053f178",
-      "src/console2.sol": "3bbe2e07ec53d8cf9c091667fe10234fcb3e2b45eab2c711002188806f46e779",
-      "src/interfaces/IERC1155.sol": "d44fde880db31958113ed5b490ed30766f7843137947893506e35b161b959000",
-      "src/interfaces/IERC165.sol": "9bdab733bba2df028853aef1f5e06871fb4157d15c3c6a670be13f9b614c193b",
-      "src/interfaces/IERC20.sol": "283cedb0cf82640370b77b8a42175bc417c69a02d8989ac6d6a99be2157acd4d",
-      "src/interfaces/IERC4626.sol": "6a5115bfcaba28ad7f11d1e3973718683f5bac596f0e567d0a1cd4d3308e98b7",
-      "src/interfaces/IERC6909.sol": "b42d2ff602839f784bbf1012e124c01e11784b5b08bc828fbc6b151d2477f517",
-      "src/interfaces/IERC721.sol": "f6383f58bcf3a0f34717ae4ed5866b78201fd646df2e5eb2b7234d2ea2466ae5",
-      "src/interfaces/IERC7540.sol": "c6a7854c86bf3772a996fd70fc11b84930b03f136e98fce6e8cc36534af1d6c1",
-      "src/interfaces/IERC7575.sol": "31c45af17a667da7fe1710097cdc1edb6dbae0665f12a361b8632a4be0ead219",
-      "src/interfaces/IMulticall3.sol": "6620d9c5ea2e2291440e1dcce5072f948b7ec4d65075876a0d0ac9267d3342e3",
-      "src/safeconsole.sol": "ed11aa2efc83fa8e575215a11dd7a9be385cf49dacbc379630168d7334899e46"
-    }
+      "LICENSE-APACHE": {
+        "upstream": "50b6bf8bdb63265ce14953b480b7aaa0271e78f56843b99c184abd3ae5048cd7",
+        "content": "ad6b2de50d1b23efba9d2cf6dff092fd3a1adb55f5ceb042408ca39e3f6ee19d"
+      },
+      "LICENSE-MIT": {
+        "upstream": "6d185dfe089d4de346d391fc5997fbd4739bad1d6556010413c10f420d704ecc",
+        "content": "24c82cb513839d509b1130c274cc4f6b8d5ee703e8606f3247c84bffd589d298"
+      },
+      "src/Base.sol": {
+        "upstream": "29297a56d2b1692d4439545b93ed62890da7e9e1060c03005b43151af7984bf0",
+        "content": "a57a4f1c4bbbaebce55074382c05a607efac86ff46489f9c9389f3c2f612d549"
+      },
+      "src/Script.sol": {
+        "upstream": "69481d9a1b816761680fe82700233d0ecbb85f81f4e2826841664779cbb6f535",
+        "content": "958479f0284b3f815acfc1abbdfe1386adb61bef9f66a45917008fba017705dc"
+      },
+      "src/StdAssertions.sol": {
+        "upstream": "d4c89eec70d267dec6188461fbc74d3dc8c47e518d176a23417533a232ed9780",
+        "content": "8fced2eabe1802f738c0c578928ff28b54577c3f34b01f8852af9ffedc3128f2"
+      },
+      "src/StdChains.sol": {
+        "upstream": "09a88ace5bc037f4a805c7ae071abf675ce802c8b36810287cd327b7d035fb81",
+        "content": "fb0fd23819b6655ba6fff84adc8aff4e0f060f389e77cc1592bdec9ad51762c4"
+      },
+      "src/StdCheats.sol": {
+        "upstream": "29af42f9d670fd22e9fc3ebe3c2da194471e93e210361c41d3d26ef04e9dca28",
+        "content": "6ce31d68c4720e5193151b7536116ae1c2497ad1e42ef44af9f939196d6e563e"
+      },
+      "src/StdConstants.sol": {
+        "upstream": "6c785abd2fb9d42560f867d8e43e729c55f5bda2c06e5ddae27b17e301de4f04",
+        "content": "25bf81257f1bf1fa5bd7ddb631b3c8a6f0624f7407ae0a3d43a32c66500daa12"
+      },
+      "src/StdError.sol": {
+        "upstream": "82ca17e33a03775e95b4612bd604a8732c73b2982a0278d214e06c68a886dc11",
+        "content": "f0f9f68518acf5dd85e5447d5736023d50e18b4600f43ebb9c8d7dc6fa57932b"
+      },
+      "src/StdInvariant.sol": {
+        "upstream": "f572e991cfe874844b3b75a540e38e2161c29b5d9ab1635a3c4f1a16c548f987",
+        "content": "93b1bcc180be8d17e90602302af6f702e05bfe05b98e267c9a1bbf24ed8d00cf"
+      },
+      "src/StdJson.sol": {
+        "upstream": "0211b47e93dbeb6a7de6112470a77137038ed73b79b015847f013e49fcd7511f",
+        "content": "c04c840bf91394eefa78e37a25f01f03fc8dcbe3c947962dc81643a769da7a44"
+      },
+      "src/StdMath.sol": {
+        "upstream": "f04fc0616741563eb32d66c11af7fdca55a7202221e14282268c7be851fc63ab",
+        "content": "bb7338a60260e2f77467393a0ac8a08793637d8e7f75301b5b4e27422b02817f"
+      },
+      "src/StdStorage.sol": {
+        "upstream": "c6dbb05b29be5bcbfabf06ea46b64fe9fbdb7542681795614ca3dee248214215",
+        "content": "5b067d838336c44a965c52edec8b23f1c86d359f88e7f5bc21224ce350a5bb2d"
+      },
+      "src/StdStyle.sol": {
+        "upstream": "324c2b0e100e88edbdb75f60f8a4c42f056f8d618ae5f56b1c404df64e8280a7",
+        "content": "8543bca863266bd2f9b6958e00c87a8e1ed7213e91df44a889433a86c64c60ba"
+      },
+      "src/StdToml.sol": {
+        "upstream": "de3fb35af79a1fd2a2de9bc4ca7866e4102f9d3fbf11f66f3fe82696412d47e2",
+        "content": "d08bc2eb270678818e3e27a18ffa00fd3c878c510cf8caa40caf0ab42ff121bf"
+      },
+      "src/StdUtils.sol": {
+        "upstream": "c64a4d5023e6d46884734b8cb1b0f424bab26f0ccc920779b58d2f841c4506ae",
+        "content": "7f81cdf88c4f66aa38b6821a7b022aef6ffa63cd4bc25ac80ae226bd12079338"
+      },
+      "src/Test.sol": {
+        "upstream": "b1b48a4dfbd65fed186163326dc8870316679f64a195aa18050f83657d2df39c",
+        "content": "79a45fcb934fbf5fadd5f85684c2416b4029187fdb50ce41146a175c0cc6d3ac"
+      },
+      "src/Vm.sol": {
+        "upstream": "9068805b59ac1d0ea03a8fa1f15ae49c094e0c6c852a2500e0dd112f264b2cb1",
+        "content": "fe772424ec5d5c1bbe4f3f375aea816279a5f036307e9a62874b93e85923f325"
+      },
+      "src/console.sol": {
+        "upstream": "896c5a5a5c235cb11a39876d430e1fc2c621e7950c4637ca58251b84b053f178",
+        "content": "9dbe400a39751f6e5c9a59e35ee689b6bd065a5f3d6643bc3439559879a450a4"
+      },
+      "src/console2.sol": {
+        "upstream": "3bbe2e07ec53d8cf9c091667fe10234fcb3e2b45eab2c711002188806f46e779",
+        "content": "26ba66cd7b057ffa3cf70e70f3502943f8b2cf3273c7cdb70febb19fdd709e40"
+      },
+      "src/interfaces/IERC1155.sol": {
+        "upstream": "d44fde880db31958113ed5b490ed30766f7843137947893506e35b161b959000",
+        "content": "4c9b4559f2f4a99cdb2ac63dac9ff942c7dd328ca3a840664ee1d9c4e79ff629"
+      },
+      "src/interfaces/IERC165.sol": {
+        "upstream": "9bdab733bba2df028853aef1f5e06871fb4157d15c3c6a670be13f9b614c193b",
+        "content": "5106323b29c5670b564e3a41726fcf82691afe2bd2443e8e34e32fbbfb035d1b"
+      },
+      "src/interfaces/IERC20.sol": {
+        "upstream": "283cedb0cf82640370b77b8a42175bc417c69a02d8989ac6d6a99be2157acd4d",
+        "content": "6feea8bc916aee93634ab27ea9704cd12ce616e806142baecd8450f106bbf350"
+      },
+      "src/interfaces/IERC4626.sol": {
+        "upstream": "6a5115bfcaba28ad7f11d1e3973718683f5bac596f0e567d0a1cd4d3308e98b7",
+        "content": "d47c75d2e56e0190fbc65b0177d9f96a240cc4a32a26ba5fec96559f5880c548"
+      },
+      "src/interfaces/IERC6909.sol": {
+        "upstream": "b42d2ff602839f784bbf1012e124c01e11784b5b08bc828fbc6b151d2477f517",
+        "content": "e8fa95a3122459a7cf995412790e2d842a0096875eec45a94b6eec52eca7defe"
+      },
+      "src/interfaces/IERC721.sol": {
+        "upstream": "f6383f58bcf3a0f34717ae4ed5866b78201fd646df2e5eb2b7234d2ea2466ae5",
+        "content": "09a8f153a631b977fe9b55875c8b0f4174f406e458941ccc51417c05b238aff7"
+      },
+      "src/interfaces/IERC7540.sol": {
+        "upstream": "c6a7854c86bf3772a996fd70fc11b84930b03f136e98fce6e8cc36534af1d6c1",
+        "content": "100b47a8963038193cd2d6ad1d6b35a953a5a7c675e24a9cb722a646150e7810"
+      },
+      "src/interfaces/IERC7575.sol": {
+        "upstream": "31c45af17a667da7fe1710097cdc1edb6dbae0665f12a361b8632a4be0ead219",
+        "content": "6c7ba190852d3e9e0d5b96e4d82300a0b0a72e8e12da503d9a6ab7dc19c7a026"
+      },
+      "src/interfaces/IMulticall3.sol": {
+        "upstream": "6620d9c5ea2e2291440e1dcce5072f948b7ec4d65075876a0d0ac9267d3342e3",
+        "content": "f923f71fa4c102b86394fd0d880d250fa186d1d86b0c3bb2dba23fd508f2d5c6"
+      },
+      "src/safeconsole.sol": {
+        "upstream": "ed11aa2efc83fa8e575215a11dd7a9be385cf49dacbc379630168d7334899e46",
+        "content": "e6da2a10ba9f696183f5646c56fecbba186e7543baf19d920d7c140940d2c432"
+      }
+    },
+    "files_note": "upstream = SHA-256 of the file's bytes at the tag; content = SHA-256 of those bytes with ASCII whitespace removed, which is what script/check_sources.py compares the committed (forge fmt layout) file against"
   }
 ]

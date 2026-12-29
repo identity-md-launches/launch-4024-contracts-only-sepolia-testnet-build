@@ -261,25 +261,39 @@ contract TilesTest is EinTest {
         assertEq(SAFE.balance, PRICE);
     }
 
-    function test_childSafeMintFailureRollsBackParentMaskAndFees() public {
+    function test_holderContractWithoutReceiverHookCanExpand() public {
         TableNeighbours table = installTable();
         table.set(100, 1, true, 201);
+        table.set(100, 2, true, 202);
         uint256 id = mintTile(alice, 100);
-        RejectNFT holder = new RejectNFT();
-        // An ordinary transfer may transfer an NFT to a contract which rejects safe receipts.
-        vm.prank(alice);
-        tiles.transferFrom(alice, address(holder), id);
-        vm.deal(address(holder), PRICE);
-        vm.expectRevert(abi.encodeWithSelector(IERC721Errors.ERC721InvalidReceiver.selector, address(holder)));
-        vm.prank(address(holder));
-        tiles.expand{ value: PRICE }(id, 1, 201);
+        // An ordinary transfer may move a tile to a contract with no (or a refusing) ERC-721 receiver
+        // hook. That contract is then the current holder and must still be able to expand.
+        address[2] memory holders = [address(new RejectNFT()), makeAddr("code without receiver hook")];
+        vm.etch(holders[1], hex"00");
+        address current = alice;
+        for (uint256 i; i < holders.length; ++i) {
+            vm.prank(current);
+            tiles.transferFrom(current, holders[i], id);
+            current = holders[i];
+            vm.deal(current, PRICE);
+            uint8 slot = uint8(i + 1);
+            vm.prank(current);
+            tiles.expand{ value: PRICE }(id, slot, uint64(201 + i));
+            assertEq(tiles.ownerOf(202 + i), current);
+            assertEq(tiles.childAt(id, slot), 202 + i);
+            assertEq(current.balance, 0);
+        }
         (,, uint8 mask) = tiles.tile(id);
-        assertEq(mask, 1);
-        assertEq(tiles.childAt(id, 1), 0);
-        assertEq(tiles.totalSupply(), 1);
-        assertFalse(tiles.occupied(201));
-        assertEq(SAFE.balance, PRICE);
-        assertEq(address(holder).balance, PRICE);
+        assertEq(mask, 7);
+        assertEq(tiles.totalSupply(), 3);
+        assertTrue(tiles.occupied(201));
+        assertTrue(tiles.occupied(202));
+        assertEq(SAFE.balance, 3 * PRICE);
+        assertEq(address(tiles).balance, 0);
+        // The root mint names a third-party recipient and keeps its receiver check.
+        vm.expectRevert(abi.encodeWithSelector(IERC721Errors.ERC721InvalidReceiver.selector, holders[0]));
+        vm.prank(alice);
+        tiles.mint{ value: PRICE }(holders[0], 300, 0, 1);
     }
 
     function test_mintToZeroOrRejectingReceiverRollsBackOccupancy() public {

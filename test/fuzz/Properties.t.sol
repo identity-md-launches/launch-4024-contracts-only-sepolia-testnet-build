@@ -20,6 +20,7 @@ contract PropertiesTest is EinTest {
     ) public {
         IEinPaperProofNFT.Proof memory p = IEinPaperProofNFT.Proof(merkle, lean, imdTx, theorems, axiomClass);
         uint256 id = paperId(merkle);
+        registerPaper(alice, p, pack, corrections);
         vm.prank(alice);
         paper.mint{ value: PRICE }(alice, id, p, pack, corrections);
         assertEq(paper.ownerOf(id), alice);

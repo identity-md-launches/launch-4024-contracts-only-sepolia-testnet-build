@@ -1,3 +1,5 @@
-openzeppelin-contracts v5.0.2: verified
-forge-std v1.9.7: verified
+docs/spec/NEIN-BIN-ABI-20261229.sol.txt: sha256 ff2ef31b2572e5fa8efafea6d9b4b6eae54372312ebf1bd596b9f9d1e648835f (byte-exact)
+src/interfaces/IEin.sol: same declarations as the pinned ABI
+openzeppelin-contracts v5.0.2: 20 files, content equal to upstream
+forge-std v1.9.7: 30 files, content equal to upstream
 Pinned ABI and 50 vendored files verified; no network used.

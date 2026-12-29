@@ -39,6 +39,7 @@ contract EinHandler is Test {
     mapping(uint256 => TileModel) public tileModel;
     mapping(uint256 => mapping(uint8 => uint256)) public childModel;
     mapping(uint256 => address) public accountModel;
+    mapping(uint256 => bytes32) public registeredModel;
     uint256[] private _papers;
     uint256[] private _tiles;
     uint256 public paidOperations;
@@ -88,6 +89,9 @@ contract EinHandler is Test {
         uint256 id = uint256(keccak256(abi.encodePacked(merkle)));
         address recipient = actors[recipientSeed % 4];
         string memory pack = string.concat("fixture://paper/", vm.toString(nonce));
+        vm.prank(safe);
+        paper.registerPaper(recipient, p, pack, "");
+        registeredModel[id] = keccak256(abi.encode(recipient, p, keccak256(bytes(pack)), keccak256("")));
         vm.prank(actors[(uint256(recipientSeed) + 1) % 4]);
         paper.mint{ value: PRICE }(recipient, id, p, pack, "");
         paperModel[id] =
@@ -283,6 +287,95 @@ contract EinHandler is Test {
                 Ownable.OwnableUnauthorizedAccount.selector
             );
         }
+    }
+
+    /// @dev Unverified, mis-verified and already-minted roots: nobody but the owner registers, and mint
+    /// accepts nothing except the registered payload. Leaves no token and moves no fee.
+    function rejectUnverifiedPaper(uint256 seed, uint8 kind) external {
+        uint256 nonce = _nonce++;
+        bytes32 merkle = keccak256(abi.encode("unverified", nonce, seed));
+        IEinPaperProofNFT.Proof memory p =
+            IEinPaperProofNFT.Proof(merkle, bytes32(seed), bytes32(nonce), uint32(seed), uint8(kind));
+        uint256 id = uint256(keccak256(abi.encodePacked(merkle)));
+        address author = actors[seed % 4];
+        address squatter = _other(author);
+        uint8 action = kind % 5;
+        if (action == 0) {
+            _reject(
+                address(paper),
+                abi.encodeCall(paper.mint, (squatter, id, p, "squat", "squat")),
+                PRICE,
+                squatter,
+                EinPaperProofNFT.PaperNotRegistered.selector
+            );
+            return;
+        }
+        if (action == 1) {
+            _reject(
+                address(paper),
+                abi.encodeCall(paper.registerPaper, (squatter, p, "squat", "")),
+                0,
+                squatter,
+                Ownable.OwnableUnauthorizedAccount.selector
+            );
+            assertEq(paper.registeredMint(merkle), bytes32(0));
+            return;
+        }
+        if (action == 2) {
+            if (_papers.length == 0) return;
+            uint256 minted = _papers[seed % _papers.length];
+            IEinPaperProofNFT.Proof memory existing = paper.proofOf(minted);
+            _reject(
+                address(paper),
+                abi.encodeCall(paper.registerPaper, (squatter, existing, "replacement", "")),
+                0,
+                safe,
+                EinPaperProofNFT.DuplicateMerkle.selector
+            );
+            _reject(
+                address(paper),
+                abi.encodeCall(paper.unregisterPaper, (existing.merkle)),
+                0,
+                safe,
+                EinPaperProofNFT.DuplicateMerkle.selector
+            );
+            return;
+        }
+        vm.prank(safe);
+        paper.registerPaper(author, p, "fixture://verified", "");
+        bytes memory attempt;
+        if (action == 3) {
+            attempt = abi.encodeCall(paper.mint, (squatter, id, p, "fixture://verified", ""));
+        } else {
+            IEinPaperProofNFT.Proof memory forged = p;
+            uint256 field = seed % 6;
+            if (field == 0) forged.lean = bytes32(uint256(p.lean) ^ 1);
+            else if (field == 1) forged.imdTx = bytes32(uint256(p.imdTx) ^ 1);
+            else if (field == 2) forged.theorems = p.theorems ^ 1;
+            else if (field == 3) forged.axiomClass = p.axiomClass ^ 1;
+            attempt = abi.encodeCall(
+                paper.mint,
+                (
+                    author,
+                    id,
+                    forged,
+                    field == 4 ? "fixture://forged" : "fixture://verified",
+                    field == 5 ? "x" : ""
+                )
+            );
+        }
+        _reject(address(paper), attempt, PRICE, squatter, EinPaperProofNFT.RegistrationMismatch.selector);
+        // The owner withdraws the registration; the root is unverified again and still unminted.
+        vm.prank(safe);
+        paper.unregisterPaper(merkle);
+        _reject(
+            address(paper),
+            abi.encodeCall(paper.mint, (author, id, p, "fixture://verified", "")),
+            PRICE,
+            author,
+            EinPaperProofNFT.PaperNotRegistered.selector
+        );
+        assertFalse(paper.merkleMinted(merkle));
     }
 
     function rejectETH(bool paperCollection, bool unknownSelector, uint96 amount) external {

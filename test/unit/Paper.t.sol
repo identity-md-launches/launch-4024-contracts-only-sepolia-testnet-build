@@ -22,6 +22,7 @@ contract PaperTest is EinTest {
         assertEq(address(paper).balance, 0);
 
         uint256 id = paperId(ROOT);
+        registerPaper(alice, proof(ROOT), "ipfs://pack", "");
         vm.prank(alice);
         IEinPaperProofNFT(address(paper)).mint{ value: PRICE }(alice, id, proof(ROOT), "ipfs://pack", "");
         assertEq(paper.ownerOf(id), alice);
@@ -150,8 +151,20 @@ contract PaperTest is EinTest {
         paper.setCorrectionsURI(id, "missing");
     }
 
-    function test_zeroRecipientRollsBackAllState() public {
+    function test_zeroRecipientCannotBeRegisteredOrMinted() public {
         vm.expectRevert(abi.encodeWithSelector(IERC721Errors.ERC721InvalidReceiver.selector, address(0)));
+        vm.prank(SAFE);
+        paper.registerPaper(address(0), proof(ROOT), "pack", "errata");
+        assertEq(paper.registeredMint(ROOT), bytes32(0));
+        registerPaper(alice, proof(ROOT), "pack", "errata");
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                EinPaperProofNFT.RegistrationMismatch.selector,
+                ROOT,
+                commitment(alice, proof(ROOT), "pack", "errata"),
+                commitment(address(0), proof(ROOT), "pack", "errata")
+            )
+        );
         vm.prank(alice);
         paper.mint{ value: PRICE }(address(0), paperId(ROOT), proof(ROOT), "pack", "errata");
         assertEq(paper.totalSupply(), 0);
@@ -162,6 +175,7 @@ contract PaperTest is EinTest {
 
     function test_rejectedNFTCallbackRollsBackProofAndPayment() public {
         RejectNFT receiver = new RejectNFT();
+        registerPaper(address(receiver), proof(ROOT), "pack", "errata");
         vm.expectRevert(
             abi.encodeWithSelector(IERC721Errors.ERC721InvalidReceiver.selector, address(receiver))
         );
@@ -176,6 +190,8 @@ contract PaperTest is EinTest {
     function test_zeroPriceAndOpaquePayloadAreSupported() public {
         EinPaperProofNFT freePaper = new EinPaperProofNFT(SAFE, SAFE, 0);
         IEinPaperProofNFT.Proof memory p;
+        vm.prank(SAFE);
+        freePaper.registerPaper(alice, p, "", "");
         freePaper.mint(alice, paperId(p.merkle), p, "", "");
         assertProof(freePaper.proofOf(paperId(p.merkle)), p);
         assertEq(freePaper.totalSupply(), 1);

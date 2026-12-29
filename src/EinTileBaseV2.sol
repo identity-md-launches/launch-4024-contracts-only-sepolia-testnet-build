@@ -66,7 +66,7 @@ contract EinTileBaseV2 is EinNonCustodial721, IEinTileBaseV2 {
         _checkPayment();
         if (parentId != 0) revert ParentRequiresExpansion();
         if (mask6 != 1) revert InvalidInitialMask(mask6);
-        _mintTile(to, tileId18, 0);
+        _mintTile(to, tileId18, 0, true);
         _forwardPayment();
     }
 
@@ -85,7 +85,9 @@ contract EinTileBaseV2 is EinNonCustodial721, IEinTileBaseV2 {
         childAt[tokenId][slot] = childTokenId;
         emit Expanded(tokenId, slot, childTokenId);
         emit MetadataUpdate(tokenId);
-        _mintTile(holder, childTile18, tokenId);
+        // The child goes to the caller, which already holds the parent and chose to call: a receiver
+        // check would only lock out holder contracts without onERC721Received, so none is made here.
+        _mintTile(holder, childTile18, tokenId, false);
         _forwardPayment();
     }
 
@@ -146,7 +148,7 @@ contract EinTileBaseV2 is EinNonCustodial721, IEinTileBaseV2 {
         if (occupied[tileId18]) revert TileOccupied(tileId18);
     }
 
-    function _mintTile(address to, uint64 tileId18, uint256 parentId) private {
+    function _mintTile(address to, uint64 tileId18, uint256 parentId, bool checkReceiver) private {
         _checkAvailable(tileId18);
         if (totalSupply >= MAX_TILE_SUPPLY) revert SupplyCapReached();
         uint256 tokenId = uint256(tileId18) + 1;
@@ -154,7 +156,8 @@ contract EinTileBaseV2 is EinNonCustodial721, IEinTileBaseV2 {
         _tiles[tokenId] = Tile({ tileId18: tileId18, mask6: 1, parentId: parentId });
         ++totalSupply;
         emit TileMinted(tokenId, tileId18, parentId, to);
-        _safeMint(to, tokenId);
+        if (checkReceiver) _safeMint(to, tokenId);
+        else _mint(to, tokenId);
     }
 
     function _checkNeighbour(uint64 tileId18, uint8 slot, uint64 childTile18) private view {

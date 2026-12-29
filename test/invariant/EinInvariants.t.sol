@@ -27,7 +27,7 @@ contract EinInvariantsTest is EinTest {
         handler.mintTile(0, 0);
         handler.expand(0, 0);
 
-        bytes4[] memory selectors = new bytes4[](13);
+        bytes4[] memory selectors = new bytes4[](14);
         selectors[0] = handler.mintPaper.selector;
         selectors[1] = handler.mintTile.selector;
         selectors[2] = handler.expand.selector;
@@ -41,6 +41,7 @@ contract EinInvariantsTest is EinTest {
         selectors[10] = handler.rejectNonNeighbour.selector;
         selectors[11] = handler.rejectTakenSlot.selector;
         selectors[12] = handler.probeRoyalty.selector;
+        selectors[13] = handler.rejectUnverifiedPaper.selector;
         targetSelector(FuzzSelector({ addr: address(handler), selectors: selectors }));
         targetContract(address(handler));
     }
@@ -63,6 +64,9 @@ contract EinInvariantsTest is EinTest {
             IEinPaperProofNFT.Proof memory p = paper.proofOf(id);
             assertEq(id, uint256(keccak256(abi.encodePacked(p.merkle))));
             assertTrue(paper.merkleMinted(p.merkle));
+            // Every token records exactly the payload the owner registered for its root.
+            assertTrue(handler.registeredModel(id) != bytes32(0));
+            assertEq(paper.registeredMint(p.merkle), handler.registeredModel(id));
             assertEq(keccak256(abi.encode(p)), proofHash);
             assertEq(keccak256(bytes(paper.packURI(id))), packHash);
             assertEq(keccak256(bytes(paper.tokenURI(id))), packHash);
